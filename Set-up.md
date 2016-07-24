@@ -64,7 +64,7 @@ $ npm run server
 
 開発サーバーが起動する．
 http://localhost:8080/ でアクセスできる．
-（最初は上記`gulp build`でビルドし，`public`ディレクトリを作っておかないと表示されない）
+（初回は上記`npm run build`でビルドし，`public`ディレクトリを作っておかないと表示されない）
 
 ### Run native app
 #### iOS
