@@ -11,6 +11,9 @@ Install Node.js first.
 ### CouchDB
 [CouchDB](http://couchdb.apache.org/)をインストール．
 OS Xならbrewで入る．
+
+Ubuntuリモートサーバーの場合は[How To Install CouchDB and Futon on Ubuntu 14.04](https://www.digitalocean.com/community/tutorials/how-to-install-couchdb-and-futon-on-ubuntu-14-04)が参考になる
+
 ASHA fusionを動かす際にはCouchDBは常時起動しておく．
 
 ```
