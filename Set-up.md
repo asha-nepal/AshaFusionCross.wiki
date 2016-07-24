@@ -5,14 +5,8 @@
 ### Node.js
 Install Node.js first.
 
-### gulp, webpack
-```sh
-$ npm install -g gulp webpack webpack-dev-server
-```
-
 ### React Native
 [React Native](https://facebook.github.io/react-native/)をインストール．
-
 
 ### CouchDB
 [CouchDB](http://couchdb.apache.org/)をインストール．
@@ -58,14 +52,14 @@ $ npm install
 
 ### Build
 ```sh
-$ gulp build
+$ npm run build
 ```
 
 `public`ディレクトリにweb版がビルドされる．
 
 ### Run web app
 ```sh
-$ webpack-dev-server
+$ npm run server
 ```
 
 開発サーバーが起動する．
