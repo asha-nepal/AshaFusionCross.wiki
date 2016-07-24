@@ -55,7 +55,15 @@ $ npm install
 $ npm run build
 ```
 
+
 `public`ディレクトリにweb版がビルドされる．
+
+##### エラー
+`ERROR in ENOENT: no such file or directory, scandir '/home/ubuntu/AshaFusionCross/node_modules/node-sass/vendor'` みたいなエラーが出たら:
+```
+$ npm rebuild node-sass
+```
+
 
 ### Run web app
 ```sh
