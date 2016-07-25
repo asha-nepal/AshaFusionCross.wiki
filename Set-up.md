@@ -89,3 +89,10 @@ $ react-native run-ios
 ```sh
 $ react-native run-android
 ```
+
+## Run web app in production env
+上記`npm run build`でビルドしたあと，以下のコマンドで本番サーバを起動する
+
+```sh
+$ NODE_ENV=production PORT=80 npm run server
+```
