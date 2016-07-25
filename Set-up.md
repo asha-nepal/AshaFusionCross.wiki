@@ -91,7 +91,8 @@ $ react-native run-android
 ```
 
 ## Run web app in production env
-上記`npm run build`でビルドしたあと，以下のコマンドで本番サーバを起動する
+上記`npm run build`でビルドしたあと，以下のコマンドで本番サーバを起動する．
+環境によっては`sudo`が必要．
 
 ```sh
 $ NODE_ENV=production PORT=80 npm run server
