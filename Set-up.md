@@ -21,7 +21,12 @@ $ couchdb
 ```
 
 #### Access control
-CouchDBの設定画面(Localでデフォルトのポートで起動していれば http://localhost:5984/_utils/config.html )で，
+CouchDBの設定画面(Localでデフォルトのポートで起動していれば http://localhost:5984/_utils )にアクセスする．
+
+初期状態では非ログイン状態でAdmin権限があるので，まずAdminユーザーを作る（ローカルなら不要かも？）
+https://github.com/nolanlawson/pouchdb-authentication#first-step-disable-the-admin-party
+
+次に http://localhost:5984/_utils/config.html で
 
 ```
 httpd.bind_address = 0.0.0.0
@@ -36,6 +41,18 @@ cors.origins = *
 これで，あらゆるIPアドレスからの接続を受け付けるようになる．
 開発環境は利便性のためこのようにしているが，本番環境はもっとセキュアな設定にする．
 
+#### ログイン機能
+CouchDBのセキュリティを設定し，ログインを必須にする:
+
+1. https://github.com/asha-nepal/add-cors-to-couchdb
+2. 
+```
+cd add-cors-to-couchdb
+node ./bin.js <url> -u <username> -p <password>
+```
+
+`<url>`は`http://localhost:5984`など．
+`<username>`, `<password>`は（設定していれば）adminユーザーのユーザー名，パスワード
 
 ### Geny motion (optional)
 androidエミュレータ．
