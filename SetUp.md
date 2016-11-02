@@ -11,7 +11,7 @@ Install [React Native](https://facebook.github.io/react-native/) to develop andr
 
 ### CouchDB
 Install [CouchDB](http://couchdb.apache.org/).
-You can install via homebrew if you're using OSX.
+You can install it via homebrew if you're using OSX.
 
 As for remote server running ubuntu, see [How To Install CouchDB and Futon on Ubuntu 14.04](https://www.digitalocean.com/community/tutorials/how-to-install-couchdb-and-futon-on-ubuntu-14-04).
 
@@ -23,15 +23,15 @@ ASHA fusion uses CouchDB as backend database server.
 It has to be running while you're developing / using ASHA fusion app.
 
 #### Access control
-You have to configure the access control just after you install CouchDB.
+You have to configure the access control just after installing CouchDB.
 
 First, access to the admin page (if CouchDB is running on localhost with default settings, it'll be `http://localhost:5984/_utils` ).
 
-You have to create *Admin* user first since anyone can use the database with Admin authority.
+You have to create Admin user first because with default configuration, anyone can access the database with Admin authority.
 https://github.com/nolanlawson/pouchdb-authentication#first-step-disable-the-admin-party
 
 
-Next, access to `http://localhost:5984/_utils/config.html` and configure as following in order to accept all access from all hosts. These settings are convenient for development, however, have to be configured more securely for production.
+Next, access to `http://localhost:5984/_utils/config.html` and configure it as below in order to accept all access from all hosts. These settings are convenient for development, however, have to be more secure for production.
 
 ```
 httpd.bind_address = 0.0.0.0
@@ -40,7 +40,7 @@ cors.credentials = true
 cors.origins = *
 ```
 
-#### Block anonymous users (Optional)
+#### Configure auth (Optional)
 
 You can configure the database so that users have to log in:
 
