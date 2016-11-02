@@ -1,0 +1,114 @@
+# Set up
+
+## Requirements
+
+### Node.js
+Install Node.js first.
+
+### React Native (Optional)
+Install [React Native](https://facebook.github.io/react-native/) to develop android / iOS app.
+(Not necessary if you develop only web app)
+
+### CouchDB
+Install [CouchDB](http://couchdb.apache.org/).
+You can install via homebrew if you're using OSX.
+
+As for remote server running ubuntu, see [How To Install CouchDB and Futon on Ubuntu 14.04](https://www.digitalocean.com/community/tutorials/how-to-install-couchdb-and-futon-on-ubuntu-14-04).
+
+```
+$ couchdb
+```
+
+ASHA fusion uses CouchDB as backend database server.
+It has to be running while you're developing / using ASHA fusion app.
+
+#### Access control
+You have to configure the access control just after you install CouchDB.
+
+First, access to the admin page (if CouchDB is running on localhost with default settings, it'll be `http://localhost:5984/_utils` ).
+
+You have to create *Admin* user first since anyone can use the database with Admin authority.
+https://github.com/nolanlawson/pouchdb-authentication#first-step-disable-the-admin-party
+
+
+Next, access to `http://localhost:5984/_utils/config.html` and configure as following in order to accept all access from all hosts. These settings are convenient for development, however, have to be configured more securely for production.
+
+```
+httpd.bind_address = 0.0.0.0
+httpd.enable_cors = true
+cors.credentials = true
+cors.origins = *
+```
+
+#### Block anonymous users (Optional)
+
+You can configure the database so that users have to log in:
+
+1. https://github.com/asha-nepal/add-cors-to-couchdb
+2. 
+```
+cd add-cors-to-couchdb
+node ./bin.js <url> -u <username> -p <password>
+```
+
+`<url>` is like `http://localhost:5984`.
+`<username>`, `<password>` are username and password of Admin user (if set).
+
+### Geny motion (optional)
+An android emulator, which runs faster than default emulator and is convenient for development.
+
+## Run ASHA fusion
+
+### Download and install dependencies
+```sh
+$ git clone git@github.com:yuichiroTCY/AshaFusionCross.git
+$ cd AshaFusionCross
+$ npm install
+```
+
+### Build
+```sh
+$ npm run build
+```
+
+Then, web app is built in `public` directory.
+
+
+##### Error
+If you get an error like: 
+`ERROR in ENOENT: no such file or directory, scandir '/home/ubuntu/AshaFusionCross/node_modules/node-sass/vendor'`
+```
+$ npm rebuild node-sass
+```
+
+
+### Run web app
+Start a development server.
+```sh
+$ npm run server
+```
+
+You can access it via `http://localhost:8080/`
+
+You have to build the app by the command above and create `public` dir before running the dev server.
+
+### Run native app
+#### iOS
+```sh
+$ react-native run-ios
+```
+
+#### android
+Connect a device to your PC / Start the emulator.
+
+```sh
+$ react-native run-android
+```
+
+## Run web app in production env
+Run the production server by the command below after building the app by the command above.
+(`sudo` may be required in some env)
+
+```sh
+$ NODE_ENV=production PORT=80 npm run server
+```
