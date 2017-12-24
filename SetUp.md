@@ -40,6 +40,9 @@ cors.credentials = true
 cors.origins = *
 ```
 
+#### Create the first DB
+Create a database via `Create Database ...` button on the couchdb admin page and name it `asha-fusion-dev` (This is the default name while you can specify it at logging in ASHA fusion).
+
 #### Configure auth (Optional)
 
 You can configure the database so that users have to log in:
