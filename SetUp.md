@@ -3,7 +3,14 @@
 ## Requirements
 
 ### Node.js
-Install Node.js first.
+Install Node.js first. (Version > 8.0.0)
+
+On OSX with homebrew:
+```
+brew install node
+```
+If message such as `node 11.8.0 is already installed` appears, you already have node.<br>
+If your installed version is below 8, run `brew upgrade node`.
 
 ### React Native (Optional)
 Install [React Native](https://facebook.github.io/react-native/) to develop android / iOS app.
@@ -11,7 +18,7 @@ Install [React Native](https://facebook.github.io/react-native/) to develop andr
 
 ### CouchDB
 Install [CouchDB](http://couchdb.apache.org/).
-You can install it via homebrew if you're using OSX.
+You can install it via homebrew if you're using OSX with `brew install couchdb`.
 
 As for remote server running ubuntu, see [How To Install CouchDB and Futon on Ubuntu 14.04](https://www.digitalocean.com/community/tutorials/how-to-install-couchdb-and-futon-on-ubuntu-14-04).
 
@@ -19,8 +26,9 @@ As for remote server running ubuntu, see [How To Install CouchDB and Futon on Ub
 $ couchdb
 ```
 
-ASHA fusion uses CouchDB as backend database server.
-It has to be running while you're developing / using ASHA fusion app.
+ASHA fusion uses CouchDB as backend database server.<br>
+It has to be running while you're developing / using ASHA fusion app.<br>
+Couchdb can be launched from any directory and runs by default on port `5984`.
 
 #### Access control
 You have to configure the access control just after installing CouchDB.
@@ -64,7 +72,7 @@ An android emulator, which runs faster than default emulator and is convenient f
 
 ### Download and install dependencies
 ```sh
-$ git clone git@github.com:yuichiroTCY/AshaFusionCross.git
+$ git clone https://github.com/asha-nepal/AshaFusionCross.git
 $ cd AshaFusionCross
 $ npm install
 ```
