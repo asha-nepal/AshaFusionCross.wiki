@@ -12,7 +12,7 @@ brew install node
 If message such as `node 11.8.0 is already installed` appears, you already have node.
 
 If your installed version is below 8, run `brew upgrade node`. <br>
-If your installed version is 12 or above, it may not run, so either roll back node to version `10.15.0` or use `nvm`:
+If your installed version is 12 or above, it may not run, so either roll back node to version `10.15.0` or use the node version manager `nvm`:
 
 ```
 brew install nvm
