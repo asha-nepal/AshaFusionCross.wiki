@@ -3,14 +3,22 @@
 ## Requirements
 
 ### Node.js
-Install Node.js first. (Version > 8.0.0)
+Install Node.js first. (Currently it builds with version 10.15.0)
 
 On OSX with homebrew:
 ```
 brew install node
 ```
-If message such as `node 11.8.0 is already installed` appears, you already have node.<br>
-If your installed version is below 8, run `brew upgrade node`.
+If message such as `node 11.8.0 is already installed` appears, you already have node.
+
+If your installed version is below 8, run `brew upgrade node`. <br>
+If your installed version is 12 or above, it may not run, so either roll back node to version `10.15.0` or use `nvm`:
+
+```
+brew install nvm
+cd AshaFusion
+nvm use 10.15.0
+```
 
 ### React Native (Optional)
 Install [React Native](https://facebook.github.io/react-native/) to develop android / iOS app.
